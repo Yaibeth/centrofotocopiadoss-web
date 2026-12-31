@@ -464,19 +464,19 @@ function renderFaqItems() {
 
   container.innerHTML = group.items
     .map(
-      (item, index) => `
-        <div class="faq-item ${index === 0 ? 'open' : ''}">
+      (item) => `
+        <div class="faq-item">
           <button
             type="button"
             class="faq-question"
-            aria-expanded="${index === 0 ? 'true' : 'false'}"
+            aria-expanded="false"
           >
             <span>${item.q}</span>
             <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
-          <div class="faq-answer" ${index === 0 ? '' : 'hidden'}>
+          <div class="faq-answer" hidden>
             ${item.a}
           </div>
         </div>
