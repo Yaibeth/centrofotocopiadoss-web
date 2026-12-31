@@ -30,7 +30,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=2" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
 
   <!-- Structured Data (LocalBusiness SEO) -->
   <script type="application/ld+json">
@@ -749,25 +749,33 @@
           <div class="form-field">
             <label for="pfColor">Tipo de impresión *</label>
             <select id="pfColor" name="color" required>
-              <option value="Blanco y Negro (B/N)">Blanco y Negro (B/N)</option>
-              <option value="Color Normal (Epson)">Color Normal (Epson)</option>
-              <option value="Full Color (Página completa)">Full Color (Página completa)</option>
-              <option value="Stickers (Autoadhesivo Brillante A4)">Stickers (Autoadhesivo Brillante A4)</option>
-              <option value="Fondo Negro / Papel Fotográfico">Fondo Negro / Papel Fotográfico</option>
-              <option value="8 Fotos Tipo Carnet">8 Fotos Tipo Carnet</option>
+              <option value="bn">Blanco y Negro (B/N)</option>
+              <option value="color">Color Normal (Epson)</option>
+              <option value="full">Full Color (Página completa)</option>
+              <option value="stickers">Stickers (Autoadhesivo Brillante A4 — $2.50)</option>
+              <option value="fondo-negro">Fondo Negro (Papel Fotográfico — $2.00)</option>
+              <option value="foto">Foto Tamaño Carta / A4 (Papel Foto — $2.00)</option>
+              <option value="carnet">8 Fotos Tipo Carnet ($3.00)</option>
+            </select>
+          </div>
+
+          <div class="form-field" id="pfPaperField">
+            <label for="pfPaper">Papel y tamaño *</label>
+            <select id="pfPaper" name="paper" required>
+              <option value="bond-carta">Papel Bond Carta</option>
+              <option value="bond-oficio">Papel Bond Oficio</option>
+              <option value="opalina-carta">Cartulina Opalina Carta</option>
             </select>
           </div>
 
           <div class="form-field">
-            <label for="pfPaper">Papel y tamaño *</label>
-            <select id="pfPaper" name="paper" required>
-              <option value="Papel Bond Carta">Papel Bond Carta</option>
-              <option value="Papel Bond Oficio">Papel Bond Oficio</option>
-              <option value="Cartulina Opalina Carta">Cartulina Opalina Carta</option>
-              <option value="Papel Fotográfico Carta">Papel Fotográfico Carta</option>
-              <option value="Papel Fotográfico A4">Papel Fotográfico A4</option>
-              <option value="Autoadhesivo Brillante A4">Autoadhesivo Brillante A4</option>
-            </select>
+            <label for="pfPages">Páginas del archivo *</label>
+            <input type="number" id="pfPages" name="pages" min="1" max="2000" value="1" required />
+          </div>
+
+          <div class="form-field">
+            <label for="pfCopies">Cantidad de copias / juegos *</label>
+            <input type="number" id="pfCopies" name="copies" min="1" max="500" value="1" required />
           </div>
 
           <div class="form-field">
@@ -779,37 +787,6 @@
           </div>
 
           <div class="form-field">
-            <label for="pfCopies">Cantidad de copias / juegos *</label>
-            <input type="number" id="pfCopies" name="copies" min="1" max="500" value="1" required />
-          </div>
-
-          <div class="form-field form-field-full">
-            <span class="field-label">Acabados o papelería adicional (opcional)</span>
-            <div class="checkbox-group">
-              <label class="checkbox-pill">
-                <input type="checkbox" name="extras" value="Encuadernado Básico" />
-                <span>Encuadernado Básico</span>
-              </label>
-              <label class="checkbox-pill">
-                <input type="checkbox" name="extras" value="Encuadernado + Portada Plastificada" />
-                <span>Encuadernado + Portada</span>
-              </label>
-              <label class="checkbox-pill">
-                <input type="checkbox" name="extras" value="Plastificado" />
-                <span>Plastificado</span>
-              </label>
-              <label class="checkbox-pill">
-                <input type="checkbox" name="extras" value="Funda Protectora" />
-                <span>Funda Protectora</span>
-              </label>
-              <label class="checkbox-pill">
-                <input type="checkbox" name="extras" value="Carpeta / Sobre Manila" />
-                <span>Carpeta / Sobre Manila</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="form-field">
             <label for="pfDelivery">Entrega *</label>
             <select id="pfDelivery" name="delivery" required>
               <option value="Retiro en sede (El Tigrito, Sector Santa Ana)">Retiro en sede (El Tigrito)</option>
@@ -817,7 +794,41 @@
             </select>
           </div>
 
-          <div class="form-field">
+          <div class="form-field form-field-full">
+            <span class="field-label">Acabados o papelería adicional (opcional)</span>
+            <div class="checkbox-group">
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Encuadernado Básico" data-usd="1.50" data-per-copy="true" />
+                <span>Encuadernado Básico ($1.50)</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Encuadernado + Portada Plastificada" data-usd="2.50" data-per-copy="true" />
+                <span>Encuadernado + Portada ($2.50)</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Plastificado Carta" data-usd="1.50" data-per-copy="true" />
+                <span>Plastificado Carta ($1.50)</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Plastificado Oficio" data-usd="2.00" data-per-copy="true" />
+                <span>Plastificado Oficio ($2.00)</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Funda Protectora" data-usd="0.30" data-per-copy="true" />
+                <span>Funda Protectora ($0.30)</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Carpeta Marrón Carta" data-usd="0.80" data-per-copy="true" />
+                <span>Carpeta Marrón ($0.80)</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Sobre Manila Carta" data-usd="0.50" data-per-copy="true" />
+                <span>Sobre Manila ($0.50)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-field form-field-full">
             <label for="pfFiles">Archivo(s) a enviar (opcional)</label>
             <input type="file" id="pfFiles" name="files" multiple class="file-input" />
           </div>
@@ -827,19 +838,34 @@
             <textarea
               id="pfNotes"
               name="notes"
-              rows="3"
+              rows="2"
               placeholder="Ej. Imprimir de la página 1 a la 15 en horizontal. Retiro hoy a las 3:00 PM."
             ></textarea>
           </div>
         </div>
 
+        <!-- Live Estimated Budget Box -->
+        <div class="budget-summary-box" id="printBudgetBox" aria-live="polite">
+          <div class="budget-summary-top">
+            <div>
+              <span class="budget-label">Presupuesto estimado</span>
+              <p class="budget-breakdown" id="pfBudgetBreakdown">1 pág × 1 copia</p>
+            </div>
+            <div class="budget-totals">
+              <strong class="budget-bs" id="pfBudgetBs">145 Bs.</strong>
+              <span class="budget-usd" id="pfBudgetUsd">REF. $0.15</span>
+            </div>
+          </div>
+          <p class="budget-note" id="pfBudgetNote">Calculado a la tasa oficial BCV vigente.</p>
+        </div>
+
         <div class="file-hint-box">
-          <strong>Nota sobre tus archivos:</strong> Al pulsar el botón se abrirá nuestro chat de WhatsApp con todos estos datos ya escritos; solo adjunta tu PDF, Word o imagen en el chat (ícono del clip) y ¡listo!
+          <strong>Nota sobre tus archivos:</strong> Al pulsar el botón se abrirá nuestro chat de WhatsApp con tu pedido y presupuesto ya escritos; solo adjunta tu PDF, Word o imagen en el chat (ícono del clip) y ¡listo!
         </div>
 
         <div class="print-form-actions">
           <button type="submit" class="btn btn-whatsapp btn-lg btn-full">
-            Enviar solicitud por WhatsApp
+            Enviar solicitud y presupuesto por WhatsApp
           </button>
         </div>
       </form>
@@ -872,6 +898,6 @@
     <span class="floating-wa-label">WhatsApp</span>
   </a>
 
-  <script type="module" src="/app.js?v=2"></script>
+  <script type="module" src="/app.js?v=3"></script>
 </body>
 </html>

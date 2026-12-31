@@ -490,11 +490,116 @@ function closeLegalModal() {
   document.body.style.overflow = '';
 }
 
+const PRINT_PRICES = {
+  'bn:bond-carta': { usd: 0.15, label: 'Blanco y Negro (Papel Bond Carta)' },
+  'bn:bond-oficio': { usd: 0.20, label: 'Blanco y Negro (Papel Bond Oficio)' },
+  'bn:opalina-carta': { usd: 0.50, label: 'Blanco y Negro (Cartulina Opalina Carta)' },
+  'color:bond-carta': { usd: 0.25, label: 'Color Normal Epson (Papel Bond Carta)' },
+  'color:bond-oficio': { usd: 0.30, label: 'Color Normal Epson (Papel Bond Oficio)' },
+  'color:opalina-carta': { usd: 0.80, label: 'Color Normal Epson (Cartulina Opalina Carta)' },
+  'full:bond-carta': { usd: 0.50, label: 'Full Color (Papel Bond Carta)' },
+  'full:bond-oficio': { usd: 0.60, label: 'Full Color (Papel Bond Oficio)' },
+  'full:opalina-carta': { usd: 1.00, label: 'Full Color (Cartulina Opalina Carta)' },
+};
+
+const SPECIAL_PRINT_PRICES = {
+  stickers: { usd: 2.50, label: 'Stickers (Autoadhesivo Brillante A4)', unit: 'hoja' },
+  'fondo-negro': { usd: 2.00, label: 'Fondo Negro (Papel Fotográfico)', unit: 'unidad' },
+  foto: { usd: 2.00, label: 'Foto Tamaño Carta / A4 (Papel Foto)', unit: 'hoja' },
+  carnet: { usd: 3.00, label: '8 Fotos Tipo Carnet', unit: 'paquete' },
+};
+
+function computePrintBudget() {
+  const form = document.getElementById('printRequestForm');
+  if (!form) return null;
+
+  const colorKey = form.color.value;
+  const paperKey = form.paper.value;
+  const pages = Math.max(1, parseInt(form.pages.value, 10) || 1);
+  const copies = Math.max(1, parseInt(form.copies.value, 10) || 1);
+  const isDelivery = form.delivery.value.toLowerCase().includes('delivery');
+
+  const paperField = document.getElementById('pfPaperField');
+  const isSpecial = Boolean(SPECIAL_PRINT_PRICES[colorKey]);
+  if (paperField) {
+    paperField.style.opacity = isSpecial ? '0.45' : '1';
+    form.paper.disabled = isSpecial;
+  }
+
+  let baseLabel = '';
+  let unitUsd = 0;
+  let printUnits = 0;
+  let printBreakdown = '';
+
+  if (isSpecial) {
+    const spec = SPECIAL_PRINT_PRICES[colorKey];
+    baseLabel = spec.label;
+    unitUsd = spec.usd;
+    printUnits = colorKey === 'carnet' ? copies : pages * copies;
+    printBreakdown = `${printUnits} ${spec.unit}${printUnits === 1 ? '' : 's'} × ${formatUsd(unitUsd)}`;
+  } else {
+    const entry = PRINT_PRICES[`${colorKey}:${paperKey}`] || PRINT_PRICES['bn:bond-carta'];
+    baseLabel = entry.label;
+    unitUsd = entry.usd;
+    printUnits = pages * copies;
+    printBreakdown = `${pages} ${pages === 1 ? 'pág' : 'págs'} × ${copies} ${copies === 1 ? 'copia' : 'copias'} (${printUnits} total) × ${formatUsd(unitUsd)}`;
+  }
+
+  const printUsd = unitUsd * printUnits;
+
+  const checkedExtras = Array.from(form.querySelectorAll('input[name="extras"]:checked'));
+  let extrasUsd = 0;
+  const extraNames = checkedExtras.map((cb) => {
+    const price = Number(cb.dataset.usd || 0);
+    const mult = cb.dataset.perCopy === 'true' ? copies : 1;
+    extrasUsd += price * mult;
+    return `${cb.value} (${formatUsd(price * mult)})`;
+  });
+
+  const totalUsd = printUsd + extrasUsd;
+  const totalBs = usdToBs(totalUsd);
+
+  const bsEl = document.getElementById('pfBudgetBs');
+  const usdEl = document.getElementById('pfBudgetUsd');
+  const breakdownEl = document.getElementById('pfBudgetBreakdown');
+  const noteEl = document.getElementById('pfBudgetNote');
+
+  if (bsEl) bsEl.textContent = formatBs(totalBs);
+  if (usdEl) usdEl.textContent = `REF. ${formatUsd(totalUsd)}`;
+  if (breakdownEl) {
+    breakdownEl.textContent =
+      extraNames.length > 0
+        ? `${printBreakdown} + acabados (${formatUsd(extrasUsd)})`
+        : printBreakdown;
+  }
+  if (noteEl) {
+    const rateTxt = `Bs. ${state.bcvRate.toLocaleString('es-VE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`;
+    noteEl.textContent = isDelivery
+      ? `Tasa BCV: ${rateTxt}. No incluye costo de delivery (se confirma por WhatsApp según zona).`
+      : `Calculado a tasa oficial BCV vigente (${rateTxt}). Monto estimado sujeto a verificación del archivo.`;
+  }
+
+  return {
+    baseLabel,
+    pages,
+    copies,
+    printUnits,
+    extraNames,
+    totalUsd,
+    totalBs,
+    isDelivery,
+  };
+}
+
 function openPrintFormModal() {
   const backdrop = document.getElementById('printFormBackdrop');
   if (!backdrop) return;
   backdrop.hidden = false;
   document.body.style.overflow = 'hidden';
+  computePrintBudget();
   document.getElementById('pfName')?.focus();
 }
 
@@ -508,17 +613,11 @@ function closePrintFormModal() {
 function handlePrintFormSubmit(e) {
   e.preventDefault();
   const form = e.target;
+  const budget = computePrintBudget();
   const name = form.name.value.trim();
-  const color = form.color.value;
-  const paper = form.paper.value;
   const sides = form.sides.value;
-  const copies = form.copies.value || '1';
   const delivery = form.delivery.value;
   const notes = form.notes.value.trim();
-
-  const extras = Array.from(form.querySelectorAll('input[name="extras"]:checked')).map(
-    (cb) => cb.value
-  );
 
   const fileInput = document.getElementById('pfFiles');
   const fileNames = fileInput?.files?.length
@@ -529,16 +628,21 @@ function handlePrintFormSubmit(e) {
     `Hola *${BUSINESS_INFO.name}*, quiero solicitar una *Impresión de Documentos*:`,
     '',
     `• *Cliente:* ${name}`,
-    `• *Tipo de impresión:* ${color}`,
-    `• *Papel y tamaño:* ${paper}`,
+    `• *Servicio:* ${budget.baseLabel}`,
+    `• *Páginas del archivo:* ${budget.pages}`,
+    `• *Copias / juegos:* ${budget.copies}`,
     `• *Caras:* ${sides}`,
-    `• *Copias / juegos:* ${copies}`,
-    ...(extras.length ? [`• *Acabados / papelería:* ${extras.join(', ')}`] : []),
+    ...(budget.extraNames.length
+      ? [`• *Acabados / papelería:* ${budget.extraNames.join(', ')}`]
+      : []),
     `• *Entrega:* ${delivery}`,
     ...(fileNames.length ? [`• *Archivo(s) a adjuntar:* ${fileNames.join(', ')}`] : []),
     ...(notes ? [`• *Indicaciones:* ${notes}`] : []),
     '',
-    'Adjunto mi(s) archivo(s) a continuación para cotizar y coordinar.',
+    `💰 *Presupuesto estimado:* ${formatBs(budget.totalBs)} (REF. ${formatUsd(budget.totalUsd)})`,
+    `Tasa BCV aplicada: Bs. ${state.bcvRate.toFixed(2)}${budget.isDelivery ? ' (+ delivery por confirmar)' : ''}`,
+    '',
+    'Adjunto mi(s) archivo(s) a continuación para confirmar y coordinar el pago.',
   ];
 
   const url = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -629,13 +733,18 @@ function init() {
     updateCartUI();
   });
 
-  // Print request modal controls (Direct to WhatsApp)
+  // Print request modal controls (Direct to WhatsApp + Live Budget)
   document.getElementById('openPrintFormBtn')?.addEventListener('click', openPrintFormModal);
   document.getElementById('closePrintFormBtn')?.addEventListener('click', closePrintFormModal);
   document.getElementById('printFormBackdrop')?.addEventListener('click', (e) => {
     if (e.target.id === 'printFormBackdrop') closePrintFormModal();
   });
-  document.getElementById('printRequestForm')?.addEventListener('submit', handlePrintFormSubmit);
+  const printForm = document.getElementById('printRequestForm');
+  if (printForm) {
+    printForm.addEventListener('submit', handlePrintFormSubmit);
+    printForm.addEventListener('input', computePrintBudget);
+    printForm.addEventListener('change', computePrintBudget);
+  }
 
   // Legal modal triggers
   document.querySelectorAll('[data-open-legal]').forEach((btn) => {

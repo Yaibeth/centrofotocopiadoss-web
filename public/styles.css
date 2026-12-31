@@ -1469,6 +1469,64 @@ input:focus-visible {
   accent-color: var(--brand);
 }
 
+.budget-summary-box {
+  background: #f0f6ff;
+  border: 1.5px solid var(--brand);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.budget-summary-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.budget-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+}
+
+.budget-breakdown {
+  margin: 3px 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-body);
+}
+
+.budget-totals {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.budget-bs {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.budget-usd {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.budget-note {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--brand-border);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
 .file-hint-box {
   background: var(--brand-soft);
   border: 1px solid var(--brand-border);
