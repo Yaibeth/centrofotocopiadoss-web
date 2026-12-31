@@ -1083,8 +1083,22 @@ input:focus-visible {
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.footer-logo {
+.footer-logo-link {
+  display: inline-block;
   margin-bottom: 16px;
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+  opacity: 0.78;
+}
+
+.footer-logo-link:hover,
+.footer-logo-link:focus-visible,
+.footer-logo-link:active {
+  opacity: 1;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.72));
+  transform: translateY(-1px);
+}
+
+.footer-logo {
   height: 46px;
   width: auto;
   object-fit: contain;
@@ -1150,17 +1164,56 @@ input:focus-visible {
 }
 
 .footer-bottom {
-  padding-top: 22px;
+  padding-top: 24px;
+  padding-bottom: 12px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: 18px 24px;
   font-size: 0.82rem;
   color: #94a3b8;
 }
 
+.footer-bottom-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .footer-bottom p {
   margin: 0;
+}
+
+.footer-signature-logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 8px;
+  margin-right: 110px;
+  opacity: 0.45;
+  filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.footer-signature-logo img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-signature-logo:hover,
+.footer-signature-logo:focus-visible,
+.footer-signature-logo:active {
+  opacity: 1;
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.85));
+  transform: translateY(-2px) scale(1.03);
+}
+
+@media (max-width: 640px) {
+  .footer-signature-logo {
+    margin-right: 0;
+    margin-top: 6px;
+  }
 }
 
 /* Sticky Cart Bar */
