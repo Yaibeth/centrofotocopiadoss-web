@@ -114,6 +114,16 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  const cleanRoute = pathname.replace(/\/+$/, '').toLowerCase();
+  if (cleanRoute === '/imprimir') {
+    const served = await serveFile(res, path.join(PUBLIC_DIR, 'imprimir.html'));
+    if (served) return;
+  }
+  if (cleanRoute === '/catalogo' || cleanRoute === '/papeleria') {
+    const served = await serveFile(res, path.join(PUBLIC_DIR, 'catalogo.html'));
+    if (served) return;
+  }
+
   // Prevent directory traversal
   const normalized = path.normalize(pathname).replace(/^(\.\.[/\\])+/, '');
   const candidate = path.join(PUBLIC_DIR, normalized === '/' ? 'index.html' : normalized);
@@ -123,7 +133,7 @@ const server = http.createServer(async (req, res) => {
     if (served) return;
   }
 
-  // Clean URL SPA fallback (e.g. /inicio, /precios, /servicios, /contacto, /terminos, /privacidad)
+  // Clean URL SPA fallback
   const servedIndex = await serveFile(res, path.join(PUBLIC_DIR, 'index.html'));
   if (!servedIndex) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

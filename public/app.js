@@ -107,6 +107,15 @@ async function initBcvRate() {
 
   renderCatalog();
   updateCartUI();
+  computePrintBudget();
+}
+
+function getPageCategories() {
+  const grid = document.getElementById('catalogGrid');
+  const allowedRaw = grid?.dataset?.allowedCategories;
+  if (!allowedRaw) return CATEGORIES;
+  const allowed = new Set(['todos', ...allowedRaw.split(',').map((s) => s.trim())]);
+  return CATEGORIES.filter((c) => allowed.has(c.id));
 }
 
 // Render Category Tabs
@@ -114,8 +123,10 @@ function renderCategoryTabs() {
   const container = document.getElementById('categoryTabs');
   if (!container) return;
 
-  container.innerHTML = CATEGORIES.map(
-    (cat) => `
+  const pageCategories = getPageCategories();
+  container.innerHTML = pageCategories
+    .map(
+      (cat) => `
       <button
         type="button"
         role="tab"
@@ -126,7 +137,8 @@ function renderCategoryTabs() {
         ${cat.label}
       </button>
     `
-  ).join('');
+    )
+    .join('');
 
   container.querySelectorAll('.cat-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -142,8 +154,17 @@ function renderCatalog() {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
 
+  const showImages = grid.dataset.showImages === 'true';
+  const allowedRaw = grid.dataset.allowedCategories;
+  const allowedSet = allowedRaw
+    ? new Set(allowedRaw.split(',').map((s) => s.trim()))
+    : null;
+
+  const categoryLabels = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
+
   const q = state.searchQuery.trim().toLowerCase();
   const filtered = CATALOG_ITEMS.filter((item) => {
+    if (allowedSet && !allowedSet.has(item.category)) return false;
     const matchesCategory =
       state.activeCategory === 'todos' || item.category === state.activeCategory;
     const matchesSearch =
@@ -167,6 +188,48 @@ function renderCatalog() {
     .map((item) => {
       const qty = state.cart[item.id] || 0;
       const bsPrice = usdToBs(item.usd);
+      const controlsHtml =
+        qty > 0
+          ? `
+            <div class="qty-control" aria-label="Cantidad de ${item.name}">
+              <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Disminuir cantidad">−</button>
+              <span class="qty-value">${qty}</span>
+              <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Aumentar cantidad">+</button>
+            </div>
+          `
+          : `
+            <button type="button" class="btn btn-outline btn-sm add-item-btn" data-action="inc" data-id="${item.id}">
+              + Agregar
+            </button>
+          `;
+
+      if (showImages && item.image) {
+        return `
+          <article class="catalog-card catalog-card-visual">
+            <div class="catalog-card-media">
+              <img src="${item.image}" alt="${item.name}" loading="lazy" width="400" height="300" />
+              <span class="catalog-cat-tag">${categoryLabels[item.category] || ''}</span>
+            </div>
+            <div class="catalog-card-body">
+              <div>
+                <div class="catalog-card-top">
+                  <h3>${item.name}</h3>
+                  ${item.popular ? '<span class="popular-badge">Popular</span>' : ''}
+                </div>
+                <p class="catalog-desc">${item.description}</p>
+              </div>
+              <div class="catalog-card-bottom">
+                <div class="price-block">
+                  <span class="price-bs">${formatBs(bsPrice)}</span>
+                  <span class="price-usd">REF. ${formatUsd(item.usd)}</span>
+                </div>
+                ${controlsHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
       return `
         <article class="catalog-card">
           <div>
@@ -181,21 +244,7 @@ function renderCatalog() {
               <span class="price-bs">${formatBs(bsPrice)}</span>
               <span class="price-usd">REF. ${formatUsd(item.usd)}</span>
             </div>
-            ${
-              qty > 0
-                ? `
-                  <div class="qty-control" aria-label="Cantidad de ${item.name}">
-                    <button type="button" class="qty-btn" data-action="dec" data-id="${item.id}" aria-label="Disminuir cantidad">−</button>
-                    <span class="qty-value">${qty}</span>
-                    <button type="button" class="qty-btn" data-action="inc" data-id="${item.id}" aria-label="Aumentar cantidad">+</button>
-                  </div>
-                `
-                : `
-                  <button type="button" class="btn btn-outline btn-sm add-item-btn" data-action="inc" data-id="${item.id}">
-                    + Agregar
-                  </button>
-                `
-            }
+            ${controlsHtml}
           </div>
         </article>
       `;
@@ -761,12 +810,22 @@ function init() {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('cat');
+  const currentPath = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (catParam && CATEGORIES.some((c) => c.id === catParam)) {
+    state.activeCategory = catParam;
+  } else if (currentPath === '/papeleria') {
+    state.activeCategory = 'papeleria';
+  }
+
   renderCategoryTabs();
   renderCatalog();
   renderTestimonials();
   renderFaqTabs();
   renderFaqItems();
   updateCartUI();
+  computePrintBudget();
   initBcvRate();
 
   // Search input

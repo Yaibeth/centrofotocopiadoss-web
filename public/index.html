@@ -30,7 +30,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 
   <!-- Structured Data (LocalBusiness SEO) -->
   <script type="application/ld+json">
@@ -96,10 +96,11 @@
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
-        <a href="#inicio" class="nav-link">Inicio</a>
-        <a href="#servicios" class="nav-link">Servicios</a>
-        <a href="#precios" class="nav-link">Lista de Precios</a>
-        <a href="#preguntas" class="nav-link">Preguntas Frecuentes</a>
+        <a href="/" class="nav-link active" aria-current="page">Inicio</a>
+        <a href="/imprimir" class="nav-link">Imprimir</a>
+        <a href="/catalogo" class="nav-link">Papelería</a>
+        <a href="#servicio-soporte" class="nav-link">Soporte</a>
+        <a href="#servicio-academico" class="nav-link">Asesoría</a>
         <a href="#contacto" class="nav-link">Contacto</a>
       </nav>
 
@@ -148,10 +149,11 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <div class="container mobile-drawer-inner">
-        <a href="#inicio" class="mobile-nav-link">Inicio</a>
-        <a href="#servicios" class="mobile-nav-link">Servicios</a>
-        <a href="#precios" class="mobile-nav-link">Lista de Precios</a>
-        <a href="#preguntas" class="mobile-nav-link">Preguntas Frecuentes</a>
+        <a href="/" class="mobile-nav-link active">Inicio</a>
+        <a href="/imprimir" class="mobile-nav-link">Imprimir</a>
+        <a href="/catalogo" class="mobile-nav-link">Papelería y Catálogo</a>
+        <a href="#servicio-soporte" class="mobile-nav-link">Soporte Técnico</a>
+        <a href="#servicio-academico" class="mobile-nav-link">Asesoría Académica</a>
         <a href="#contacto" class="mobile-nav-link">Contacto y Ubicación</a>
         <a
           href="https://wa.me/584121969318?text=Hola%20Centro%20Fotocopiado%20SS,%20quisiera%20cotizar%20un%20servicio."
@@ -179,17 +181,11 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="#precios" class="btn btn-primary btn-lg" id="heroPricesBtn">
-              Ver lista de precios
+            <a href="/imprimir" class="btn btn-primary btn-lg" id="heroPrintBtn">
+              Solicitar impresión
             </a>
-            <a
-              href="https://wa.me/584121969318?text=Hola%20Centro%20Fotocopiado%20SS,%20necesito%20informaci%C3%B3n%20para%20un%20pedido."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline btn-lg"
-              id="heroContactBtn"
-            >
-              Contactar por WhatsApp
+            <a href="/catalogo" class="btn btn-outline btn-lg" id="heroPricesBtn">
+              Ver catálogo con fotos
             </a>
           </div>
 
@@ -268,8 +264,8 @@
                 >
                   Solicitar impresión por WhatsApp
                 </button>
-                <a href="#precios" data-filter-jump="impresiones" class="btn btn-ghost">
-                  Ver tarifas de impresión →
+                <a href="/imprimir" class="btn btn-ghost">
+                  Ir a página de impresión →
                 </a>
               </div>
             </div>
@@ -302,8 +298,8 @@
               </ul>
 
               <div class="service-actions">
-                <a href="#precios" data-filter-jump="papeleria" class="btn btn-primary">
-                  Ver productos de papelería
+                <a href="/catalogo?cat=papeleria" class="btn btn-primary">
+                  Ver catálogo de papelería con fotos
                 </a>
                 <a
                   href="https://wa.me/584121969318?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20materiales%20de%20papeler%C3%ADa."
@@ -1007,6 +1003,6 @@
     <span class="floating-wa-label">WhatsApp</span>
   </a>
 
-  <script type="module" src="/app.js?v=5"></script>
+  <script type="module" src="/app.js?v=6"></script>
 </body>
 </html>

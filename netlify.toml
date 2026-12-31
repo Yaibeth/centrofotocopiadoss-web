@@ -2,6 +2,21 @@
   publish = "public"
 
 [[redirects]]
+  from = "/imprimir"
+  to = "/imprimir.html"
+  status = 200
+
+[[redirects]]
+  from = "/catalogo"
+  to = "/catalogo.html"
+  status = 200
+
+[[redirects]]
+  from = "/papeleria"
+  to = "/catalogo.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
