@@ -823,8 +823,39 @@ function closeCartDrawer() {
   document.body.style.overflow = '';
 }
 
+function initThemeToggle() {
+  const btn = document.getElementById('themeToggleBtn');
+  if (!btn) return;
+
+  const updateAria = (theme) => {
+    const isDark = theme === 'dark';
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('title', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    btn.setAttribute('aria-label', isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  };
+
+  const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  updateAria(current);
+
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    if (next === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    try {
+      localStorage.setItem('cfss_theme', next);
+    } catch {
+      // Ignore storage errors
+    }
+    updateAria(next);
+  });
+}
+
 // Wire up interactions on load
 function init() {
+  initThemeToggle();
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 

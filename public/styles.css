@@ -36,6 +36,26 @@
   --header-h: 74px;
 }
 
+[data-theme='dark'] {
+  --brand: #3b82f6;
+  --brand-dark: #2563eb;
+  --brand-soft: rgba(59, 130, 246, 0.15);
+  --brand-border: rgba(59, 130, 246, 0.35);
+
+  --ink: #f8fafc;
+  --ink-body: #cbd5e1;
+  --ink-muted: #94a3b8;
+
+  --surface: #0b1120;
+  --surface-alt: #111827;
+  --border: #1e293b;
+  --border-strong: #334155;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
 *,
 *::before,
 *::after {
@@ -1904,6 +1924,101 @@ body.has-cart-bar .floating-wa {
   .print-sidebar {
     position: static;
   }
+}
+
+/* Theme Toggle Button & Dark Mode Surface Refinements */
+.btn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-theme-toggle:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.btn-theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme='dark'] .btn-theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme='dark'] .btn-theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme='dark'] .site-header {
+  background: rgba(11, 17, 32, 0.78);
+  border-bottom-color: rgba(30, 41, 59, 0.75);
+}
+
+[data-theme='dark'] .brand-icon-img {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme='dark'] .hero,
+[data-theme='dark'] .page-hero {
+  background: linear-gradient(180deg, #0b1120 0%, #111827 100%);
+}
+
+[data-theme='dark'] .btn-outline {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+[data-theme='dark'] .btn-outline:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: #93c5fd;
+}
+
+[data-theme='dark'] .hero-frame {
+  background: var(--surface-alt);
+}
+
+[data-theme='dark'] .catalog-cat-tag {
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme='dark'] .popular-badge {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+[data-theme='dark'] .budget-summary-box {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+[data-theme='dark'] .contact-icon-wa {
+  background: rgba(22, 163, 74, 0.18);
+  color: #4ade80;
+}
+
+[data-theme='dark'] .sticky-cart-bar {
+  background: #1e293b;
+  border-top: 1px solid #334155;
+}
+
+[data-theme='dark'] .site-footer {
+  background: #060a14;
+  border-top: 1px solid #1e293b;
 }
 
 /* Clean Print Stylesheet for "Imprimir lista" */
