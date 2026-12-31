@@ -1645,15 +1645,46 @@ body.has-cart-bar .floating-wa {
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
-  .brand-logo-desktop {
-    display: none;
+  .header-inner {
+    gap: 8px;
   }
 
-  .brand-mobile-wrap {
-    display: inline-flex;
+  .brand-link {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-icon-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .brand-wordmark strong {
+    font-size: 0.9rem;
+  }
+
+  .brand-wordmark small {
+    font-size: 10px;
+  }
+
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-cart-trigger {
+    padding: 6px 10px;
+    gap: 5px;
+  }
+
+  .mobile-menu-btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
   }
 
   .cart-btn-label {
