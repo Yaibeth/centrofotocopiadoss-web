@@ -42,9 +42,9 @@ export const CATALOG_ITEMS = [
 
   // Impresiones Premium (8)
   { id: 'prem-stickers', category: 'impresiones-premium', name: 'Impresión Stickers (Autoadhesivo Brillante A4)', description: 'Papel autoadhesivo brillante de alta definición.', usd: 2.50, popular: true },
-  { id: 'prem-op-bn', category: 'impresiones-premium', name: 'Impresión B/N (Cartulina Opalina)', description: 'Ideal para certificados, constancias y diplomas.', usd: 0.50 },
-  { id: 'prem-op-col', category: 'impresiones-premium', name: 'Impresión Color (Cartulina Opalina)', description: 'Cartulina opalina con impresión a color.', usd: 0.80 },
-  { id: 'prem-op-full', category: 'impresiones-premium', name: 'Impresión Full Color (Opalina)', description: 'Cartulina opalina a página completa.', usd: 1.00 },
+  { id: 'prem-op-bn', category: 'impresiones-premium', name: 'Impresión B/N (Cartulina Opalina Carta)', description: 'Ideal para certificados, constancias y diplomas tamaño carta.', usd: 0.50 },
+  { id: 'prem-op-col', category: 'impresiones-premium', name: 'Impresión Color (Cartulina Opalina Carta)', description: 'Cartulina opalina tamaño carta con impresión a color.', usd: 0.80 },
+  { id: 'prem-op-full', category: 'impresiones-premium', name: 'Impresión Full Color (Opalina Carta)', description: 'Cartulina opalina tamaño carta a página completa.', usd: 1.00 },
   { id: 'prem-fondo-negro', category: 'impresiones-premium', name: 'Fondo Negro (Papel Fotográfico)', description: 'Impresión de títulos o documentos en fondo negro.', usd: 2.00 },
   { id: 'prem-foto-carta', category: 'impresiones-premium', name: 'Foto Tamaño Carta (Papel Foto)', description: 'Impresión fotográfica brillante tamaño carta.', usd: 2.00 },
   { id: 'prem-foto-a4', category: 'impresiones-premium', name: 'Foto Tamaño A4 (Papel Foto)', description: 'Impresión fotográfica brillante tamaño A4.', usd: 2.00 },
