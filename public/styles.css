@@ -182,14 +182,15 @@ input:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Header */
+/* Header — Translucent Frosted Glass */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
 }
 
 .header-inner {
@@ -203,36 +204,39 @@ input:focus-visible {
 .brand-link {
   display: inline-flex;
   align-items: center;
+  gap: 11px;
   flex-shrink: 0;
 }
 
-.brand-logo-desktop {
-  height: 44px;
-  width: auto;
+.brand-icon-img {
+  width: 40px;
+  height: 40px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
-.brand-mobile-wrap {
-  display: none;
-  align-items: center;
-  gap: 10px;
-}
-
-.brand-mobile-text {
+.brand-wordmark {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
 }
 
-.brand-mobile-text strong {
+.brand-wordmark strong {
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.brand-mobile-text small {
-  font-size: 0.72rem;
+.brand-wordmark small {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-muted);
+  margin-top: 1px;
 }
 
 .main-nav {
@@ -1084,9 +1088,11 @@ input:focus-visible {
 }
 
 .footer-logo-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 16px;
-  opacity: 0.55;
+  opacity: 0.65;
   filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
   transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s ease;
 }
@@ -1099,10 +1105,21 @@ input:focus-visible {
   transform: translateY(-2px) scale(1.03);
 }
 
+.footer-logo-link .brand-wordmark strong {
+  color: #ffffff;
+  font-size: 1.06rem;
+}
+
+.footer-logo-link .brand-wordmark small {
+  color: #e2e8f0;
+  font-size: 0.74rem;
+}
+
 .footer-logo {
-  height: 46px;
-  width: auto;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .footer-brand p {
@@ -1778,10 +1795,17 @@ body.has-cart-bar .floating-wa {
   color: var(--ink);
 }
 
-/* Visual Catalog Card with Product Photo */
+/* Visual Catalog Card with Product Photo & Smooth Hover Motion */
 .catalog-card-visual {
   padding: 0;
   overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease;
+}
+
+.catalog-card-visual:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.11);
+  border-color: var(--brand-border);
 }
 
 .catalog-card-media {
@@ -1797,11 +1821,11 @@ body.has-cart-bar .floating-wa {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .catalog-card-visual:hover .catalog-card-media img {
-  transform: scale(1.03);
+  transform: scale(1.08) translateY(-2px);
 }
 
 .catalog-cat-tag {

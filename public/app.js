@@ -4,7 +4,7 @@ import {
   CATALOG_ITEMS,
   TESTIMONIALS,
   FAQ_GROUPS,
-} from '/data/catalog.js';
+} from '/data/catalog.js?v=3';
 
 const STORAGE_KEY = 'cfss_cart_v1';
 

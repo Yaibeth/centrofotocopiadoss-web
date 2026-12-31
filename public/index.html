@@ -30,7 +30,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=8" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
 
   <!-- Structured Data (LocalBusiness SEO) -->
   <script type="application/ld+json">
@@ -72,26 +72,17 @@
   <!-- Sticky Navigation Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand-link" aria-label="Centro Fotocopiado SS — Inicio">
+      <a href="/" class="brand-link" aria-label="Centro Fotocopiado SS — Inicio">
         <img
-          src="/images/logo-horizontal.png?v=2"
-          alt="Logo oficial de Centro Fotocopiado SS Inversiones y Servicios"
-          class="brand-logo-desktop"
-          width="210"
-          height="48"
+          src="/images/logo-icon.png?v=2"
+          alt="Logo Centro Fotocopiado SS"
+          class="brand-icon-img"
+          width="40"
+          height="40"
         />
-        <span class="brand-mobile-wrap">
-          <img
-            src="/images/logo-icon.png?v=2"
-            alt="Ícono Centro Fotocopiado SS"
-            class="brand-logo-mobile"
-            width="36"
-            height="36"
-          />
-          <span class="brand-mobile-text">
-            <strong>Centro Fotocopiado SS</strong>
-            <small>Inversiones &amp; Servicios</small>
-          </span>
+        <span class="brand-wordmark">
+          <strong>CENTRO FOTOCOPIADO SS</strong>
+          <small>Inversiones &amp; Servicios</small>
         </span>
       </a>
 
@@ -262,50 +253,8 @@
             </div>
           </article>
 
-          <!-- Service 2: Papelería y Suministros -->
-          <article class="service-row service-row-reverse" id="servicio-papeleria">
-            <div class="service-media">
-              <img
-                src="/images/service-papeleria.jpg"
-                alt="Artículos de papelería disponibles: carpetas manila, sobres, fundas protectoras, etiquetas y cuadernos"
-                width="560"
-                height="420"
-              />
-            </div>
-            <div class="service-body">
-              <span class="service-tag">Oficina y Escolar</span>
-              <h3>Papelería en General</h3>
-              <p>
-                Complementa tus impresiones y trámites con los materiales esenciales siempre disponibles en tienda:
-                carpetas manila tamaño carta y oficio, sobres manila, fundas protectoras (incluyendo promoción 2x),
-                etiquetas autoadhesivas, encuadernados con portada plastificada y suministros escolares.
-              </p>
-
-              <ul class="feature-list">
-                <li>Carpetas y sobres manila en tamaño Carta y Oficio</li>
-                <li>Fundas protectoras individuales y promoción 2x</li>
-                <li>Plastificados para carnets, cédulas, hojas carta y oficio</li>
-                <li>Encuadernación en espiral con tapas o portada plastificada</li>
-              </ul>
-
-              <div class="service-actions">
-                <a href="/catalogo?cat=papeleria" class="btn btn-primary">
-                  Ver catálogo de papelería con fotos
-                </a>
-                <a
-                  href="https://wa.me/584121969318?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20materiales%20de%20papeler%C3%ADa."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline"
-                >
-                  Consultar disponibilidad
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Service 3: Soporte Técnico Remoto -->
-          <article class="service-row" id="servicio-soporte">
+          <!-- Service 2: Soporte Técnico Remoto -->
+          <article class="service-row service-row-reverse" id="servicio-soporte">
             <div class="service-media">
               <img
                 src="/images/service-soporte.jpg"
@@ -350,8 +299,8 @@
             </div>
           </article>
 
-          <!-- Service 4: Servicios Académicos -->
-          <article class="service-row service-row-reverse" id="servicio-academico">
+          <!-- Service 3: Servicios Académicos -->
+          <article class="service-row" id="servicio-academico">
             <div class="service-media">
               <img
                 src="/images/service-academico.jpg"
@@ -399,6 +348,48 @@
                   class="btn btn-outline"
                 >
                   Hablar con un asesor
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 4: Papelería y Suministros -->
+          <article class="service-row service-row-reverse" id="servicio-papeleria">
+            <div class="service-media">
+              <img
+                src="/images/service-papeleria.jpg"
+                alt="Artículos de papelería disponibles: carpetas manila, sobres, fundas protectoras, etiquetas y cuadernos"
+                width="560"
+                height="420"
+              />
+            </div>
+            <div class="service-body">
+              <span class="service-tag">Oficina y Escolar</span>
+              <h3>Papelería en General</h3>
+              <p>
+                Complementa tus impresiones y trámites con los materiales esenciales siempre disponibles en tienda:
+                carpetas manila tamaño carta y oficio, sobres manila, fundas protectoras (incluyendo promoción 2x),
+                etiquetas autoadhesivas, encuadernados con portada plastificada y suministros escolares.
+              </p>
+
+              <ul class="feature-list">
+                <li>Carpetas y sobres manila en tamaño Carta y Oficio</li>
+                <li>Fundas protectoras individuales y promoción 2x</li>
+                <li>Plastificados para carnets, cédulas, hojas carta y oficio</li>
+                <li>Encuadernación en espiral con tapas o portada plastificada</li>
+              </ul>
+
+              <div class="service-actions">
+                <a href="/catalogo?cat=papeleria" class="btn btn-primary">
+                  Ver catálogo con fotos
+                </a>
+                <a
+                  href="https://wa.me/584121969318?text=Hola,%20quisiera%20consultar%20disponibilidad%20de%20materiales%20de%20papeler%C3%ADa."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline"
+                >
+                  Consultar disponibilidad
                 </a>
               </div>
             </div>
@@ -598,12 +589,16 @@
       <div class="footer-brand">
         <a href="#top" class="footer-logo-link" aria-label="Volver al inicio — Centro Fotocopiado SS">
           <img
-            src="/images/logo-horizontal-white.png"
-            alt="Centro Fotocopiado SS — Inversiones & Servicios"
+            src="/images/logo-icon-white.png"
+            alt="Logo Centro Fotocopiado SS"
             class="footer-logo"
-            width="220"
-            height="50"
+            width="42"
+            height="42"
           />
+          <span class="brand-wordmark">
+            <strong>CENTRO FOTOCOPIADO SS</strong>
+            <small>Inversiones &amp; Servicios</small>
+          </span>
         </a>
         <p>
           Impresiones con tecnología Epson EcoTank, papelería, trámites en línea, soporte técnico remoto y asesoría académica en El Tigrito, Estado Anzoátegui.
@@ -653,17 +648,16 @@
         <h4>Servicios</h4>
         <ul>
           <li><a href="#servicio-impresion">Impresiones y Copistería</a></li>
-          <li><a href="#servicio-papeleria">Papelería en General</a></li>
           <li><a href="#servicio-soporte">Soporte Técnico Remoto</a></li>
           <li><a href="#servicio-academico">Asesoría Académica</a></li>
-          <li><a href="#precios">Lista de Precios BCV</a></li>
+          <li><a href="#servicio-papeleria">Papelería en General</a></li>
+          <li><a href="/catalogo">Catálogo de Precios BCV</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Contacto</h4>
         <ul>
-          <li><a href="https://wa.me/584121969318" target="_blank" rel="noopener noreferrer">WhatsApp: +58 412-196-9318</a></li>
           <li><a href="mailto:centrofotocopiadoss@gmail.com">centrofotocopiadoss@gmail.com</a></li>
           <li><a href="#preguntas">Preguntas Frecuentes</a></li>
           <li><a href="#contacto">Ubicación y Horario</a></li>
@@ -1015,6 +1009,6 @@
     <span class="floating-wa-label">WhatsApp</span>
   </a>
 
-  <script type="module" src="/app.js?v=6"></script>
+  <script type="module" src="/app.js?v=7"></script>
 </body>
 </html>
