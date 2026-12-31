@@ -55,18 +55,40 @@ async function initBcvRate() {
   const drawerBcvEl = document.getElementById('cartDrawerBcv');
 
   try {
-    const res = await fetch('/api/bcv');
-    if (res.ok) {
-      const data = await res.json();
-      if (data.rate && Number(data.rate) > 0) {
-        state.bcvRate = Number(data.rate);
-        if (data.source === 'bcv-live' && data.date) {
-          const parsed = new Date(data.date);
+    let loaded = false;
+    try {
+      const res = await fetch('/api/bcv');
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
+        const data = await res.json();
+        if (data.rate && Number(data.rate) > 0) {
+          state.bcvRate = Number(data.rate);
+          if (data.source === 'bcv-live' && data.date) {
+            const parsed = new Date(data.date);
+            state.bcvDateLabel = Number.isNaN(parsed.getTime())
+              ? 'Tasa oficial vigente'
+              : `Actualizada ${parsed.toLocaleDateString('es-VE', { day: '2-digit', month: 'short' })}`;
+          } else {
+            state.bcvDateLabel = 'Tasa referencial BCV';
+          }
+          loaded = true;
+        }
+      }
+    } catch {
+      // Fall through to direct public BCV API
+    }
+
+    if (!loaded) {
+      const directRes = await fetch('https://ve.dolarapi.com/v1/dolares/oficial');
+      if (directRes.ok) {
+        const directJson = await directRes.json();
+        const directRate = Number(directJson.promedio || directJson.venta || directJson.compra);
+        if (Number.isFinite(directRate) && directRate > 0) {
+          state.bcvRate = Math.round(directRate * 100) / 100;
+          const parsed = new Date(directJson.fechaActualizacion || '');
           state.bcvDateLabel = Number.isNaN(parsed.getTime())
             ? 'Tasa oficial vigente'
             : `Actualizada ${parsed.toLocaleDateString('es-VE', { day: '2-digit', month: 'short' })}`;
-        } else {
-          state.bcvDateLabel = 'Tasa referencial BCV';
         }
       }
     }
