@@ -30,7 +30,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 
   <!-- Structured Data (LocalBusiness SEO) -->
   <script type="application/ld+json">
@@ -398,56 +398,39 @@
       </div>
     </section>
 
-    <!-- Integrated Interactive Price List & BCV Order Calculator -->
+    <!-- Compact Featured Catalog Preview (Full catalog lives at /catalogo) -->
     <section class="section" id="precios">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header section-header-compact">
           <p class="section-kicker">Tarifas Transparentes</p>
-          <h2>Lista de Precios y Calculadora de Pedido</h2>
+          <h2>Servicios y Productos Más Solicitados</h2>
           <p class="section-subtitle">
-            Consulta los precios actualizados en dólares referenciales y bolívares a la tasa oficial del BCV.
-            Agrega lo que necesites y envía tu pedido directo por WhatsApp.
+            Precios referenciales actualizados en bolívares a la tasa oficial del BCV. Agrega al pedido o explora los 45 artículos en el catálogo completo.
           </p>
+          <div class="catalog-preview-meta">
+            <div class="bcv-status" id="bcvStatus">
+              <span class="bcv-label">Tasa Oficial BCV:</span>
+              <strong id="bcvRateDisplay">Bs. 950,77</strong>
+              <span class="bcv-date" id="bcvDateDisplay">Actualizando...</span>
+            </div>
+          </div>
         </div>
 
-        <!-- BCV Rate & Controls Bar -->
-        <div class="catalog-toolbar">
-          <div class="bcv-status" id="bcvStatus">
-            <span class="bcv-label">Tasa Oficial BCV:</span>
-            <strong id="bcvRateDisplay">Bs. 950,77</strong>
-            <span class="bcv-date" id="bcvDateDisplay">Actualizando...</span>
-          </div>
+        <!-- Compact 6-item Featured Grid -->
+        <div
+          class="catalog-grid"
+          id="catalogGrid"
+          data-show-images="true"
+          data-featured-only="true"
+          data-max-items="6"
+          aria-live="polite"
+        ></div>
 
-          <div class="catalog-search-wrap">
-            <label for="catalogSearch" class="sr-only">Buscar producto o servicio</label>
-            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input
-              type="search"
-              id="catalogSearch"
-              class="catalog-search"
-              placeholder="Buscar: copias, stickers, formateo, carpetas, SAIME..."
-              autocomplete="off"
-            />
-          </div>
-
-          <button type="button" class="btn btn-outline btn-sm print-btn" id="printListBtn">
-            Imprimir lista
-          </button>
+        <div class="catalog-preview-cta">
+          <a href="/catalogo" class="btn btn-primary btn-lg">
+            Ver catálogo completo (45 productos y servicios) →
+          </a>
         </div>
-
-        <!-- Category Filter Tabs -->
-        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categorías de productos y servicios"></div>
-
-        <!-- Catalog Items Grid -->
-        <div class="catalog-grid" id="catalogGrid" data-show-images="true" aria-live="polite"></div>
-
-        <p class="catalog-footnote">
-          Precios calculados según la tasa oficial del BCV del día. Montos referenciales sujetos a cambio.
-          Para impresiones de gran volumen o servicios remotos se solicita pago total o anticipo del 50%.
-        </p>
       </div>
     </section>
 
@@ -1009,6 +992,6 @@
     <span class="floating-wa-label">WhatsApp</span>
   </a>
 
-  <script type="module" src="/app.js?v=8"></script>
+  <script type="module" src="/app.js?v=9"></script>
 </body>
 </html>

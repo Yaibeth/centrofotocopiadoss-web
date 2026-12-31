@@ -155,6 +155,8 @@ function renderCatalog() {
   if (!grid) return;
 
   const showImages = grid.dataset.showImages === 'true';
+  const featuredOnly = grid.dataset.featuredOnly === 'true';
+  const maxItems = Number(grid.dataset.maxItems || 0);
   const allowedRaw = grid.dataset.allowedCategories;
   const allowedSet = allowedRaw
     ? new Set(allowedRaw.split(',').map((s) => s.trim()))
@@ -163,7 +165,7 @@ function renderCatalog() {
   const categoryLabels = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]));
 
   const q = state.searchQuery.trim().toLowerCase();
-  const filtered = CATALOG_ITEMS.filter((item) => {
+  let filtered = CATALOG_ITEMS.filter((item) => {
     if (allowedSet && !allowedSet.has(item.category)) return false;
     const matchesCategory =
       state.activeCategory === 'todos' || item.category === state.activeCategory;
@@ -173,6 +175,22 @@ function renderCatalog() {
       item.description.toLowerCase().includes(q);
     return matchesCategory && matchesSearch;
   });
+
+  if (featuredOnly) {
+    const featuredIds = new Set([
+      'imp-bn-carta',
+      'prem-stickers',
+      'prem-carnet',
+      'plas-carnet',
+      'sop-optimizacion',
+      'pap-funda-2x',
+    ]);
+    filtered = filtered.filter((item) => featuredIds.has(item.id));
+  }
+
+  if (maxItems > 0) {
+    filtered = filtered.slice(0, maxItems);
+  }
 
   if (filtered.length === 0) {
     grid.innerHTML = `

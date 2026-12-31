@@ -1853,6 +1853,18 @@ body.has-cart-bar .floating-wa {
   flex: 1;
 }
 
+.catalog-preview-meta {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.catalog-preview-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
 @media (max-width: 992px) {
   .print-workspace-grid {
     grid-template-columns: 1fr;
