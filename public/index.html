@@ -255,20 +255,19 @@
               </p>
 
               <ol class="steps-inline">
-                <li><strong>1. Sube y detalla:</strong> Adjunta tu archivo e indícanos tamaño y acabado.</li>
-                <li><strong>2. Envía el pedido:</strong> Recibimos tu documento de forma segura.</li>
-                <li><strong>3. Finaliza por WhatsApp:</strong> Coordinamos el pago y retiras listo o con delivery.</li>
+                <li><strong>1. Detalla tu impresión:</strong> Llena el formulario rápido con tamaño, color, copias y acabados.</li>
+                <li><strong>2. Envía a WhatsApp:</strong> Tu solicitud llega lista y ordenada directo a nuestro chat.</li>
+                <li><strong>3. Adjunta tu archivo:</strong> Envía tu PDF, Word o imagen en el mismo chat y coordina retiro o delivery.</li>
               </ol>
 
               <div class="service-actions">
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSemrTyj2IuzM8qK6YAEbEPlsp-7QpI3JbMMFZgLZvsbkjDNnQ/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   class="btn btn-primary"
+                  id="openPrintFormBtn"
                 >
-                  Subir archivo para imprimir
-                </a>
+                  Solicitar impresión por WhatsApp
+                </button>
                 <a href="#precios" data-filter-jump="impresiones" class="btn btn-ghost">
                   Ver tarifas de impresión →
                 </a>
@@ -728,6 +727,124 @@
       </div>
     </div>
   </aside>
+
+  <!-- Print Request Modal (Direct to WhatsApp) -->
+  <div class="modal-backdrop" id="printFormBackdrop" hidden>
+    <div class="legal-modal print-modal" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+      <div class="legal-modal-header">
+        <div>
+          <h3 id="printModalTitle">Solicitud de Impresión</h3>
+          <p class="modal-subtitle">Completa los detalles y envíalo directo a nuestro WhatsApp.</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closePrintFormBtn" aria-label="Cerrar formulario de impresión">&times;</button>
+      </div>
+
+      <form class="print-form-body" id="printRequestForm">
+        <div class="form-grid">
+          <div class="form-field form-field-full">
+            <label for="pfName">Nombre y apellido *</label>
+            <input type="text" id="pfName" name="name" required placeholder="Ej. María González" />
+          </div>
+
+          <div class="form-field">
+            <label for="pfColor">Tipo de impresión *</label>
+            <select id="pfColor" name="color" required>
+              <option value="Blanco y Negro (B/N)">Blanco y Negro (B/N)</option>
+              <option value="Color Normal (Epson)">Color Normal (Epson)</option>
+              <option value="Full Color (Página completa)">Full Color (Página completa)</option>
+              <option value="Stickers (Autoadhesivo Brillante A4)">Stickers (Autoadhesivo Brillante A4)</option>
+              <option value="Fondo Negro / Papel Fotográfico">Fondo Negro / Papel Fotográfico</option>
+              <option value="8 Fotos Tipo Carnet">8 Fotos Tipo Carnet</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="pfPaper">Papel y tamaño *</label>
+            <select id="pfPaper" name="paper" required>
+              <option value="Papel Bond Carta">Papel Bond Carta</option>
+              <option value="Papel Bond Oficio">Papel Bond Oficio</option>
+              <option value="Cartulina Opalina">Cartulina Opalina</option>
+              <option value="Papel Fotográfico Carta">Papel Fotográfico Carta</option>
+              <option value="Papel Fotográfico A4">Papel Fotográfico A4</option>
+              <option value="Autoadhesivo Brillante A4">Autoadhesivo Brillante A4</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="pfSides">Caras de impresión</label>
+            <select id="pfSides" name="sides">
+              <option value="Una sola cara">Una sola cara</option>
+              <option value="Doble cara (ambos lados)">Doble cara (ambos lados)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="pfCopies">Cantidad de copias / juegos *</label>
+            <input type="number" id="pfCopies" name="copies" min="1" max="500" value="1" required />
+          </div>
+
+          <div class="form-field form-field-full">
+            <span class="field-label">Acabados o papelería adicional (opcional)</span>
+            <div class="checkbox-group">
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Encuadernado Básico" />
+                <span>Encuadernado Básico</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Encuadernado + Portada Plastificada" />
+                <span>Encuadernado + Portada</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Plastificado" />
+                <span>Plastificado</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Funda Protectora" />
+                <span>Funda Protectora</span>
+              </label>
+              <label class="checkbox-pill">
+                <input type="checkbox" name="extras" value="Carpeta / Sobre Manila" />
+                <span>Carpeta / Sobre Manila</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="pfDelivery">Entrega *</label>
+            <select id="pfDelivery" name="delivery" required>
+              <option value="Retiro en sede (El Tigrito, Sector Santa Ana)">Retiro en sede (El Tigrito)</option>
+              <option value="Delivery local (con costo adicional)">Delivery local (costo adicional)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="pfFiles">Archivo(s) a enviar (opcional)</label>
+            <input type="file" id="pfFiles" name="files" multiple class="file-input" />
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="pfNotes">Indicaciones adicionales (páginas, horario, notas)</label>
+            <textarea
+              id="pfNotes"
+              name="notes"
+              rows="3"
+              placeholder="Ej. Imprimir de la página 1 a la 15 en horizontal. Retiro hoy a las 3:00 PM."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="file-hint-box">
+          <strong>Nota sobre tus archivos:</strong> Al pulsar el botón se abrirá nuestro chat de WhatsApp con todos estos datos ya escritos; solo adjunta tu PDF, Word o imagen en el chat (ícono del clip) y ¡listo!
+        </div>
+
+        <div class="print-form-actions">
+          <button type="submit" class="btn btn-whatsapp btn-lg btn-full">
+            Enviar solicitud por WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Legal Modal (Términos y Condiciones / Políticas de Seguridad) -->
   <div class="modal-backdrop" id="legalBackdrop" hidden>

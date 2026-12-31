@@ -490,6 +490,64 @@ function closeLegalModal() {
   document.body.style.overflow = '';
 }
 
+function openPrintFormModal() {
+  const backdrop = document.getElementById('printFormBackdrop');
+  if (!backdrop) return;
+  backdrop.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('pfName')?.focus();
+}
+
+function closePrintFormModal() {
+  const backdrop = document.getElementById('printFormBackdrop');
+  if (!backdrop) return;
+  backdrop.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function handlePrintFormSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value.trim();
+  const color = form.color.value;
+  const paper = form.paper.value;
+  const sides = form.sides.value;
+  const copies = form.copies.value || '1';
+  const delivery = form.delivery.value;
+  const notes = form.notes.value.trim();
+
+  const extras = Array.from(form.querySelectorAll('input[name="extras"]:checked')).map(
+    (cb) => cb.value
+  );
+
+  const fileInput = document.getElementById('pfFiles');
+  const fileNames = fileInput?.files?.length
+    ? Array.from(fileInput.files).map((f) => f.name)
+    : [];
+
+  const lines = [
+    `Hola *${BUSINESS_INFO.name}*, quiero solicitar una *Impresión de Documentos*:`,
+    '',
+    `• *Cliente:* ${name}`,
+    `• *Tipo de impresión:* ${color}`,
+    `• *Papel y tamaño:* ${paper}`,
+    `• *Caras:* ${sides}`,
+    `• *Copias / juegos:* ${copies}`,
+    ...(extras.length ? [`• *Acabados / papelería:* ${extras.join(', ')}`] : []),
+    `• *Entrega:* ${delivery}`,
+    ...(fileNames.length ? [`• *Archivo(s) a adjuntar:* ${fileNames.join(', ')}`] : []),
+    ...(notes ? [`• *Indicaciones:* ${notes}`] : []),
+    '',
+    'Adjunto mi(s) archivo(s) a continuación para cotizar y coordinar.',
+  ];
+
+  const url = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+    lines.join('\n')
+  )}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+  closePrintFormModal();
+}
+
 function openCartDrawer() {
   document.getElementById('cartBackdrop').hidden = false;
   document.getElementById('cartDrawer').hidden = false;
@@ -571,6 +629,14 @@ function init() {
     updateCartUI();
   });
 
+  // Print request modal controls (Direct to WhatsApp)
+  document.getElementById('openPrintFormBtn')?.addEventListener('click', openPrintFormModal);
+  document.getElementById('closePrintFormBtn')?.addEventListener('click', closePrintFormModal);
+  document.getElementById('printFormBackdrop')?.addEventListener('click', (e) => {
+    if (e.target.id === 'printFormBackdrop') closePrintFormModal();
+  });
+  document.getElementById('printRequestForm')?.addEventListener('submit', handlePrintFormSubmit);
+
   // Legal modal triggers
   document.querySelectorAll('[data-open-legal]').forEach((btn) => {
     btn.addEventListener('click', () => openLegalModal(btn.dataset.openLegal));
@@ -583,6 +649,7 @@ function init() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeCartDrawer();
+      closePrintFormModal();
       closeLegalModal();
     }
   });
