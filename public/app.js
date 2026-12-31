@@ -811,6 +811,51 @@ function handleSupportFormSubmit(e) {
   closeSupportFormModal();
 }
 
+function openAcademicFormModal() {
+  const backdrop = document.getElementById('academicFormBackdrop');
+  if (!backdrop) return;
+  backdrop.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('afName')?.focus();
+}
+
+function closeAcademicFormModal() {
+  const backdrop = document.getElementById('academicFormBackdrop');
+  if (!backdrop) return;
+  backdrop.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function handleAcademicFormSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value.trim();
+  const type = form.type.value;
+  const norm = form.norm.value;
+  const level = form.level.value;
+  const deadline = form.deadline.value.trim();
+  const details = form.details.value.trim();
+
+  const lines = [
+    `Hola *${BUSINESS_INFO.name}*, quisiera solicitar una cotización de *Asesoría Académica*:`,
+    '',
+    `• *Cliente:* ${name}`,
+    `• *Servicio / trabajo:* ${type}`,
+    `• *Norma o formato:* ${norm}`,
+    `• *Nivel académico:* ${level}`,
+    ...(deadline ? [`• *Fecha estimada de entrega:* ${deadline}`] : []),
+    `• *Detalles e indicaciones:* ${details}`,
+    '',
+    'Quedo atento a su cotización y tiempos de entrega.',
+  ];
+
+  const url = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+    lines.join('\n')
+  )}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+  closeAcademicFormModal();
+}
+
 function openCartDrawer() {
   document.getElementById('cartBackdrop').hidden = false;
   document.getElementById('cartDrawer').hidden = false;
@@ -959,6 +1004,14 @@ function init() {
     supportForm.addEventListener('change', computeSupportBudget);
   }
 
+  // Academic advising modal controls (Direct to WhatsApp)
+  document.getElementById('openAcademicFormBtn')?.addEventListener('click', openAcademicFormModal);
+  document.getElementById('closeAcademicFormBtn')?.addEventListener('click', closeAcademicFormModal);
+  document.getElementById('academicFormBackdrop')?.addEventListener('click', (e) => {
+    if (e.target.id === 'academicFormBackdrop') closeAcademicFormModal();
+  });
+  document.getElementById('academicRequestForm')?.addEventListener('submit', handleAcademicFormSubmit);
+
   // Legal modal triggers
   document.querySelectorAll('[data-open-legal]').forEach((btn) => {
     btn.addEventListener('click', () => openLegalModal(btn.dataset.openLegal));
@@ -973,6 +1026,7 @@ function init() {
       closeCartDrawer();
       closePrintFormModal();
       closeSupportFormModal();
+      closeAcademicFormModal();
       closeLegalModal();
     }
   });

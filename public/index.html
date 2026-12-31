@@ -12,16 +12,21 @@
   <link rel="canonical" href="https://www.centrofotocopiadoss.com.ve/" />
   <link rel="icon" type="image/png" href="/images/logo-icon.png" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph & Social Sharing Preview (WhatsApp / Facebook / Instagram) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_VE" />
-  <meta property="og:title" content="Centro Fotocopiado SS | Inversiones & Servicios" />
+  <meta property="og:site_name" content="Centro Fotocopiado SS" />
+  <meta property="og:title" content="Centro Fotocopiado SS | Impresiones, Soporte Técnico y Asesoría" />
   <meta
     property="og:description"
     content="Impresiones Epson, papelería, trámites en línea, soporte técnico remoto y asesoría académica en El Tigrito, Estado Anzoátegui. Consulta nuestra lista de precios a tasa oficial BCV."
   />
   <meta property="og:url" content="https://www.centrofotocopiadoss.com.ve/" />
-  <meta property="og:image" content="/images/hero-print-center.jpg" />
+  <meta property="og:image" content="https://www.centrofotocopiadoss.com.ve/images/hero-print-center.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Centro Fotocopiado SS | Inversiones & Servicios" />
+  <meta name="twitter:description" content="Impresiones Epson, papelería, soporte técnico remoto y asesoría académica con precios a tasa oficial BCV." />
+  <meta name="twitter:image" content="https://www.centrofotocopiadoss.com.ve/images/hero-print-center.jpg" />
 
   <!-- Google Fonts (with clean system sans-serif fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -351,14 +356,13 @@
               </div>
 
               <div class="service-actions">
-                <a
-                  href="https://bit.ly/servicio_académico_ss"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   class="btn btn-primary"
+                  id="openAcademicFormBtn"
                 >
                   Solicitar cotización académica
-                </a>
+                </button>
                 <a
                   href="https://wa.me/584121969318?text=Hola,%20quisiera%20consultar%20sobre%20asesor%C3%ADa%20acad%C3%A9mica%20y%20normas%20APA."
                   target="_blank"
@@ -982,6 +986,87 @@
     </div>
   </div>
 
+  <!-- Academic Advising Request Modal (Direct to WhatsApp) -->
+  <div class="modal-backdrop" id="academicFormBackdrop" hidden>
+    <div class="legal-modal print-modal" role="dialog" aria-modal="true" aria-labelledby="academicModalTitle">
+      <div class="legal-modal-header">
+        <div>
+          <h3 id="academicModalTitle">Cotización de Asesoría Académica</h3>
+          <p class="modal-subtitle">100% Confidencialidad y Anti-Plagio · Envía los datos directo a WhatsApp.</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeAcademicFormBtn" aria-label="Cerrar formulario académico">&times;</button>
+      </div>
+
+      <form class="print-form-body" id="academicRequestForm">
+        <div class="form-grid">
+          <div class="form-field form-field-full">
+            <label for="afName">Nombre y apellido *</label>
+            <input type="text" id="afName" name="name" required placeholder="Ej. Ana Paula Rodríguez" />
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="afType">Tipo de trabajo o servicio *</label>
+            <select id="afType" name="type" required>
+              <option value="Tesis de Grado / TFM">Tesis de Grado / TFM</option>
+              <option value="Informe de Pasantías">Informe de Pasantías</option>
+              <option value="Ensayo, Monografía o Artículo Académico">Ensayo, Monografía o Artículo Académico</option>
+              <option value="Adecuación a Normas (APA / UPEL / Vancouver / Chicago)">Adecuación a Normas (APA / UPEL / Vancouver / Chicago)</option>
+              <option value="Corrección de Ortografía y Estilo">Corrección de Ortografía y Estilo</option>
+              <option value="Diseño Académico (Diapositivas, Infografía o Mapa Mental)">Diseño Académico (Diapositivas, Infografía o Mapa Mental)</option>
+              <option value="Transcripción e Índices Automáticos">Transcripción e Índices Automáticos</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="afNorm">Norma o formato</label>
+            <select id="afNorm" name="norm">
+              <option value="Normas APA (7ma edición)">Normas APA (7ma edición)</option>
+              <option value="Normas UPEL">Normas UPEL</option>
+              <option value="Normas Vancouver">Normas Vancouver</option>
+              <option value="Normas Chicago">Normas Chicago</option>
+              <option value="Según lineamientos de mi universidad">Según mi universidad</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="afLevel">Nivel académico</label>
+            <select id="afLevel" name="level">
+              <option value="Universitario / Pregrado">Universitario / Pregrado</option>
+              <option value="Postgrado / Maestría">Postgrado / Maestría</option>
+              <option value="Bachillerato / Técnico">Bachillerato / Técnico</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="afDate">Fecha estimada de entrega (opcional)</label>
+            <input type="text" id="afDate" name="deadline" placeholder="Ej. Para el viernes 15 de mayo" />
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="afDetails">Tema, extensión aproximada e indicaciones *</label>
+            <textarea
+              id="afDetails"
+              name="details"
+              rows="3"
+              required
+              placeholder="Ej. Corrección de normas APA y formato de índice automático para informe de pasantías de 35 páginas."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="file-hint-box">
+          <strong>Garantía académica:</strong> Trabajamos bajo estricta confidencialidad, con contenido original anti-plagio y <strong>15 días continuos de correcciones gratuitas</strong> según tus instrucciones iniciales o las observaciones de tu tutor.
+        </div>
+
+        <div class="print-form-actions">
+          <button type="submit" class="btn btn-whatsapp btn-lg btn-full">
+            Solicitar cotización por WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Legal Modal (Términos y Condiciones / Políticas de Seguridad) -->
   <div class="modal-backdrop" id="legalBackdrop" hidden>
     <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
@@ -1008,6 +1093,6 @@
     <span class="floating-wa-label">WhatsApp</span>
   </a>
 
-  <script type="module" src="/app.js?v=12"></script>
+  <script type="module" src="/app.js?v=13"></script>
 </body>
 </html>
