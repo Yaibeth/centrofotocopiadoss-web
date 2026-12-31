@@ -97,10 +97,10 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
         <a href="/" class="nav-link active" aria-current="page">Inicio</a>
-        <a href="/imprimir" class="nav-link">Imprimir</a>
-        <a href="/catalogo" class="nav-link">Papelería</a>
-        <a href="#servicio-soporte" class="nav-link">Soporte</a>
-        <a href="#servicio-academico" class="nav-link">Asesoría</a>
+        <a href="#servicio-impresion" class="nav-link">Imprimir</a>
+        <a href="#servicio-soporte" class="nav-link">Soporte Técnico</a>
+        <a href="#servicio-academico" class="nav-link">Asesoría Académica</a>
+        <a href="/catalogo" class="nav-link">Catálogo</a>
         <a href="#contacto" class="nav-link">Contacto</a>
       </nav>
 
@@ -141,10 +141,10 @@
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <div class="container mobile-drawer-inner">
         <a href="/" class="mobile-nav-link active">Inicio</a>
-        <a href="/imprimir" class="mobile-nav-link">Imprimir</a>
-        <a href="/catalogo" class="mobile-nav-link">Papelería y Catálogo</a>
+        <a href="#servicio-impresion" class="mobile-nav-link">Imprimir</a>
         <a href="#servicio-soporte" class="mobile-nav-link">Soporte Técnico</a>
         <a href="#servicio-academico" class="mobile-nav-link">Asesoría Académica</a>
+        <a href="/catalogo" class="mobile-nav-link">Catálogo</a>
         <a href="#contacto" class="mobile-nav-link">Contacto y Ubicación</a>
         <a
           href="https://wa.me/584121969318?text=Hola%20Centro%20Fotocopiado%20SS,%20quisiera%20cotizar%20un%20servicio."
@@ -152,7 +152,7 @@
           rel="noopener noreferrer"
           class="btn btn-whatsapp btn-full"
         >
-          Escribir por WhatsApp (+58 412-196-9318)
+          Escribir por WhatsApp
         </a>
       </div>
     </div>
@@ -172,7 +172,7 @@
           </p>
 
           <div class="hero-cta-group">
-            <a href="/imprimir" class="btn btn-primary btn-lg" id="heroPrintBtn">
+            <a href="#servicio-impresion" class="btn btn-primary btn-lg" id="heroPrintBtn">
               Solicitar impresión
             </a>
             <a href="/catalogo" class="btn btn-outline btn-lg" id="heroPricesBtn">
@@ -451,7 +451,7 @@
         <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categorías de productos y servicios"></div>
 
         <!-- Catalog Items Grid -->
-        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+        <div class="catalog-grid" id="catalogGrid" data-show-images="true" aria-live="polite"></div>
 
         <p class="catalog-footnote">
           Precios calculados según la tasa oficial del BCV del día. Montos referenciales sujetos a cambio.
