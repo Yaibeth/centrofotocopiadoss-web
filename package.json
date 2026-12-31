@@ -1,0 +1,14 @@
+{
+  "name": "centro-fotocopiado-ss",
+  "version": "1.0.0",
+  "description": "Sitio web oficial de Centro Fotocopiado SS — Inversiones & Servicios (El Tigrito, Estado Anzoátegui, Venezuela).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
