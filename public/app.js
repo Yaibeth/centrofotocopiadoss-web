@@ -619,11 +619,6 @@ function handlePrintFormSubmit(e) {
   const delivery = form.delivery.value;
   const notes = form.notes.value.trim();
 
-  const fileInput = document.getElementById('pfFiles');
-  const fileNames = fileInput?.files?.length
-    ? Array.from(fileInput.files).map((f) => f.name)
-    : [];
-
   const lines = [
     `Hola *${BUSINESS_INFO.name}*, quiero solicitar una *Impresión de Documentos*:`,
     '',
@@ -636,13 +631,12 @@ function handlePrintFormSubmit(e) {
       ? [`• *Acabados / papelería:* ${budget.extraNames.join(', ')}`]
       : []),
     `• *Entrega:* ${delivery}`,
-    ...(fileNames.length ? [`• *Archivo(s) a adjuntar:* ${fileNames.join(', ')}`] : []),
     ...(notes ? [`• *Indicaciones:* ${notes}`] : []),
     '',
-    `💰 *Presupuesto estimado:* ${formatBs(budget.totalBs)} (REF. ${formatUsd(budget.totalUsd)})`,
+    `*Presupuesto estimado:* ${formatBs(budget.totalBs)} (REF. ${formatUsd(budget.totalUsd)})`,
     `Tasa BCV aplicada: Bs. ${state.bcvRate.toFixed(2)}${budget.isDelivery ? ' (+ delivery por confirmar)' : ''}`,
     '',
-    'Adjunto mi(s) archivo(s) a continuación para confirmar y coordinar el pago.',
+    'A continuación adjunto mi(s) archivo(s) en este chat para confirmar y coordinar el pago.',
   ];
 
   const url = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
