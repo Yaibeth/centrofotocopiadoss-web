@@ -38,8 +38,8 @@ export const CATALOG_ITEMS = [
   // Impresiones (6)
   { id: 'imp-bn-carta', category: 'impresiones', name: 'Copia / Impresión B/N (Carta)', description: 'Blanco y negro en papel bond tamaño carta.', usd: 0.15, popular: true, image: px(9301897) },
   { id: 'imp-bn-oficio', category: 'impresiones', name: 'Copia / Impresión B/N (Oficio)', description: 'Blanco y negro en papel tamaño oficio.', usd: 0.20, image: px(3791246) },
-  { id: 'imp-col-carta', category: 'impresiones', name: 'Copia / Impresión Color (Carta)', description: 'Color normal con calidad Epson EcoTank, tamaño carta.', usd: 0.25, image: px(23534042) },
-  { id: 'imp-col-oficio', category: 'impresiones', name: 'Copia / Impresión Color (Oficio)', description: 'Color normal con calidad Epson EcoTank, tamaño oficio.', usd: 0.30, image: px(17536002) },
+  { id: 'imp-col-carta', category: 'impresiones', name: 'Copia / Impresión Color (Carta)', description: 'Color normal con calidad Epson, tamaño carta.', usd: 0.25, image: px(23534042) },
+  { id: 'imp-col-oficio', category: 'impresiones', name: 'Copia / Impresión Color (Oficio)', description: 'Color normal con calidad Epson, tamaño oficio.', usd: 0.30, image: px(17536002) },
   { id: 'imp-full-carta', category: 'impresiones', name: 'Impresión Full Color (Carta)', description: 'Página completa a color, tamaño carta.', usd: 0.50, image: px(7014397) },
   { id: 'imp-full-oficio', category: 'impresiones', name: 'Impresión Full Color (Oficio)', description: 'Página completa a color, tamaño oficio.', usd: 0.60, image: px(5727002) },
 
