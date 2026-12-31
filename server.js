@@ -78,7 +78,9 @@ async function serveFile(res, filePath) {
     const data = await fs.readFile(filePath);
 
     const cacheControl =
-      ext === '.html' ? 'no-cache' : 'public, max-age=86400';
+      ext === '.html' || ext === '.css' || ext === '.js'
+        ? 'no-cache'
+        : 'public, max-age=86400';
 
     res.writeHead(200, {
       'Content-Type': contentType,
