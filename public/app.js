@@ -646,6 +646,104 @@ function handlePrintFormSubmit(e) {
   closePrintFormModal();
 }
 
+function computeSupportBudget() {
+  const form = document.getElementById('supportRequestForm');
+  if (!form) return null;
+
+  const serviceSelect = form.service;
+  const selectedOpt = serviceSelect.options[serviceSelect.selectedIndex];
+  const serviceLabel = selectedOpt ? selectedOpt.textContent.replace(/\s*\(\$\d+(?:\.\d+)?\)\s*$/, '') : 'Soporte Técnico';
+  const totalUsd = Number(selectedOpt?.dataset?.usd || 5);
+  const totalBs = usdToBs(totalUsd);
+  const payPct = Number(form.paymentMode.value || 50);
+  const payNowUsd = payPct === 100 ? totalUsd : totalUsd * 0.5;
+  const payNowBs = usdToBs(payNowUsd);
+
+  const bsEl = document.getElementById('sfBudgetBs');
+  const usdEl = document.getElementById('sfBudgetUsd');
+  const advEl = document.getElementById('sfBudgetAdvance');
+  const noteEl = document.getElementById('sfBudgetNote');
+
+  if (bsEl) bsEl.textContent = formatBs(totalBs);
+  if (usdEl) usdEl.textContent = `REF. ${formatUsd(totalUsd)}`;
+  if (advEl) {
+    advEl.textContent =
+      payPct === 100
+        ? `Pago completo para iniciar (100%): ${formatBs(payNowBs)} (REF. ${formatUsd(payNowUsd)})`
+        : `Anticipo mínimo para iniciar (50%): ${formatBs(payNowBs)} (REF. ${formatUsd(payNowUsd)})`;
+  }
+  if (noteEl) {
+    const rateTxt = `Bs. ${state.bcvRate.toLocaleString('es-VE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`;
+    noteEl.textContent = `Calculado a tasa oficial BCV vigente (${rateTxt}).`;
+  }
+
+  return {
+    serviceLabel,
+    totalUsd,
+    totalBs,
+    payPct,
+    payNowUsd,
+    payNowBs,
+  };
+}
+
+function openSupportFormModal() {
+  const backdrop = document.getElementById('supportFormBackdrop');
+  if (!backdrop) return;
+  backdrop.hidden = false;
+  document.body.style.overflow = 'hidden';
+  computeSupportBudget();
+  document.getElementById('sfName')?.focus();
+}
+
+function closeSupportFormModal() {
+  const backdrop = document.getElementById('supportFormBackdrop');
+  if (!backdrop) return;
+  backdrop.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function handleSupportFormSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const budget = computeSupportBudget();
+  const name = form.name.value.trim();
+  const device = form.device.value;
+  const os = form.os.value;
+  const anydesk = form.anydesk.value;
+  const details = form.details.value.trim();
+
+  const paymentLine =
+    budget.payPct === 100
+      ? `*Pago elegido (100% adelantado):* ${formatBs(budget.payNowBs)} (REF. ${formatUsd(budget.payNowUsd)})`
+      : `*Anticipo para iniciar (50%):* ${formatBs(budget.payNowBs)} (REF. ${formatUsd(budget.payNowUsd)})`;
+
+  const lines = [
+    `Hola *${BUSINESS_INFO.name}*, quiero solicitar *Soporte Técnico Remoto*:`,
+    '',
+    `• *Cliente:* ${name}`,
+    `• *Servicio:* ${budget.serviceLabel}`,
+    `• *Equipo:* ${device} (${os})`,
+    `• *AnyDesk:* ${anydesk}`,
+    `• *Descripción del problema:* ${details}`,
+    '',
+    `*Total del servicio:* ${formatBs(budget.totalBs)} (REF. ${formatUsd(budget.totalUsd)})`,
+    paymentLine,
+    `Tasa BCV aplicada: Bs. ${state.bcvRate.toFixed(2)}`,
+    '',
+    'Estoy atento para realizar el pago correspondiente (50% o completo) y comenzar la sesión por AnyDesk.',
+  ];
+
+  const url = `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(
+    lines.join('\n')
+  )}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+  closeSupportFormModal();
+}
+
 function openCartDrawer() {
   document.getElementById('cartBackdrop').hidden = false;
   document.getElementById('cartDrawer').hidden = false;
@@ -740,6 +838,19 @@ function init() {
     printForm.addEventListener('change', computePrintBudget);
   }
 
+  // Remote tech support modal controls (Direct to WhatsApp + Live Budget)
+  document.getElementById('openSupportFormBtn')?.addEventListener('click', openSupportFormModal);
+  document.getElementById('closeSupportFormBtn')?.addEventListener('click', closeSupportFormModal);
+  document.getElementById('supportFormBackdrop')?.addEventListener('click', (e) => {
+    if (e.target.id === 'supportFormBackdrop') closeSupportFormModal();
+  });
+  const supportForm = document.getElementById('supportRequestForm');
+  if (supportForm) {
+    supportForm.addEventListener('submit', handleSupportFormSubmit);
+    supportForm.addEventListener('input', computeSupportBudget);
+    supportForm.addEventListener('change', computeSupportBudget);
+  }
+
   // Legal modal triggers
   document.querySelectorAll('[data-open-legal]').forEach((btn) => {
     btn.addEventListener('click', () => openLegalModal(btn.dataset.openLegal));
@@ -753,6 +864,7 @@ function init() {
     if (e.key === 'Escape') {
       closeCartDrawer();
       closePrintFormModal();
+      closeSupportFormModal();
       closeLegalModal();
     }
   });

@@ -344,14 +344,13 @@
               </ul>
 
               <div class="service-actions">
-                <a
-                  href="https://docs.google.com/forms/d/e/1FAIpQLSeLbjqOlFc0IGigRQOldAdIZegQoqe2ykkvyTfFR7ZykTMHqg/viewform"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   class="btn btn-primary"
+                  id="openSupportFormBtn"
                 >
                   Solicitar soporte técnico
-                </a>
+                </button>
                 <a
                   href="https://wa.me/584121969318?text=Hola,%20necesito%20soporte%20t%C3%A9cnico%20remoto%20por%20AnyDesk%20para%20mi%20PC."
                   target="_blank"
@@ -871,6 +870,115 @@
     </div>
   </div>
 
+  <!-- Remote Tech Support Request Modal (Direct to WhatsApp) -->
+  <div class="modal-backdrop" id="supportFormBackdrop" hidden>
+    <div class="legal-modal print-modal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+      <div class="legal-modal-header">
+        <div>
+          <h3 id="supportModalTitle">Solicitud de Soporte Técnico Remoto</h3>
+          <p class="modal-subtitle">100% Software vía AnyDesk · Completa los datos y envíalo a WhatsApp.</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeSupportFormBtn" aria-label="Cerrar formulario de soporte">&times;</button>
+      </div>
+
+      <form class="print-form-body" id="supportRequestForm">
+        <div class="form-grid">
+          <div class="form-field form-field-full">
+            <label for="sfName">Nombre y apellido *</label>
+            <input type="text" id="sfName" name="name" required placeholder="Ej. Carlos Pérez" />
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="sfService">Servicio requerido *</label>
+            <select id="sfService" name="service" required>
+              <option value="sop-revision" data-usd="5.00">Revisión / Otro Problema de Software ($5.00)</option>
+              <option value="sop-programas" data-usd="5.00">Instalación de Programas: Office / Diseño ($5.00)</option>
+              <option value="sop-impresora" data-usd="5.00">Configuración de Impresora / Drivers ($5.00)</option>
+              <option value="sop-licencias" data-usd="5.00">Activación Windows / Licencias ($5.00)</option>
+              <option value="sop-rec-32" data-usd="5.00">Recuperación de Datos: Hasta 32 GB ($5.00)</option>
+              <option value="sop-optimizacion" data-usd="10.00">Optimización / PC Lenta ($10.00)</option>
+              <option value="sop-virus" data-usd="10.00">Limpieza de Virus + Antivirus ($10.00)</option>
+              <option value="sop-form-basico" data-usd="15.00">Formateo Básico — Sin respaldo ($15.00)</option>
+              <option value="sop-rec-hd" data-usd="15.00">Recuperación de Datos: Disco Duro ($15.00)</option>
+              <option value="sop-form-completo" data-usd="25.00">Formateo Completo — Con respaldo ($25.00)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="sfDevice">Tipo de equipo</label>
+            <select id="sfDevice" name="device">
+              <option value="Laptop">Laptop</option>
+              <option value="PC de escritorio">PC de escritorio</option>
+              <option value="Otro equipo">Otro equipo</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="sfOs">Sistema operativo</label>
+            <select id="sfOs" name="os">
+              <option value="Windows 11">Windows 11</option>
+              <option value="Windows 10">Windows 10</option>
+              <option value="Windows 8 / 7">Windows 8 / 7</option>
+              <option value="No estoy seguro">No estoy seguro</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="sfAnydesk">¿Tienes AnyDesk instalado?</label>
+            <select id="sfAnydesk" name="anydesk">
+              <option value="Sí, ya lo tengo instalado">Sí, ya lo tengo instalado</option>
+              <option value="No, necesito ayuda para instalarlo">No, necesito guía rápida</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="sfPaymentMode">Modalidad de pago *</label>
+            <select id="sfPaymentMode" name="paymentMode" required>
+              <option value="50">Anticipo del 50% para iniciar</option>
+              <option value="100">Pago completo (100%) por adelantado</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="sfDetails">Describe brevemente tu problema o programa *</label>
+            <textarea
+              id="sfDetails"
+              name="details"
+              rows="3"
+              required
+              placeholder="Ej. Mi laptop está muy lenta al encender y necesito instalar Office 2021."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Live Support Budget Box -->
+        <div class="budget-summary-box" id="supportBudgetBox" aria-live="polite">
+          <div class="budget-summary-top">
+            <div>
+              <span class="budget-label" id="sfBudgetTitle">Total del servicio</span>
+              <p class="budget-breakdown" id="sfBudgetAdvance">Anticipo para iniciar (50%): 2.380 Bs. (REF. $2.50)</p>
+            </div>
+            <div class="budget-totals">
+              <strong class="budget-bs" id="sfBudgetBs">4.755 Bs.</strong>
+              <span class="budget-usd" id="sfBudgetUsd">REF. $5.00</span>
+            </div>
+          </div>
+          <p class="budget-note" id="sfBudgetNote">Calculado a la tasa oficial BCV vigente.</p>
+        </div>
+
+        <div class="file-hint-box">
+          <strong>Importante — Condición de inicio:</strong> Para iniciar el servicio de soporte técnico remoto debes realizar un <strong>anticipo del 50%</strong> (o el <strong>pago completo del 100%</strong>). Una vez confirmado el pago por WhatsApp, procedemos con la conexión segura vía AnyDesk. <em>Servicio exclusivo de software con garantía de 48 horas.</em>
+        </div>
+
+        <div class="print-form-actions">
+          <button type="submit" class="btn btn-whatsapp btn-lg btn-full">
+            Enviar solicitud de soporte a WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Legal Modal (Términos y Condiciones / Políticas de Seguridad) -->
   <div class="modal-backdrop" id="legalBackdrop" hidden>
     <div class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
@@ -897,6 +1005,6 @@
     <span class="floating-wa-label">WhatsApp</span>
   </a>
 
-  <script type="module" src="/app.js?v=4"></script>
+  <script type="module" src="/app.js?v=5"></script>
 </body>
 </html>
