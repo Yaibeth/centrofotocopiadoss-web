@@ -1084,12 +1084,10 @@ input:focus-visible {
 }
 
 .footer-logo {
-  background: #ffffff;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
   margin-bottom: 16px;
-  height: 48px;
+  height: 46px;
   width: auto;
+  object-fit: contain;
 }
 
 .footer-brand p {
