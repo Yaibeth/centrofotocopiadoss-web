@@ -1012,6 +1012,14 @@ function init() {
   });
   document.getElementById('academicRequestForm')?.addEventListener('submit', handleAcademicFormSubmit);
 
+  // Smooth scroll to top for footer logo / #top links
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
   // Legal modal triggers
   document.querySelectorAll('[data-open-legal]').forEach((btn) => {
     btn.addEventListener('click', () => openLegalModal(btn.dataset.openLegal));
