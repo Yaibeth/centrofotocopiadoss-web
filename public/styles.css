@@ -1603,8 +1603,8 @@ input:focus-visible {
 /* Floating WhatsApp Button */
 .floating-wa {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: 20px;
+  bottom: 76px;
   z-index: 50;
   display: inline-flex;
   align-items: center;
@@ -1625,7 +1625,7 @@ input:focus-visible {
 }
 
 body.has-cart-bar .floating-wa {
-  bottom: 74px;
+  bottom: 126px;
 }
 
 /* Responsive Breakpoints */
